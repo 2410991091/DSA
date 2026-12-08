@@ -1,23 +1,28 @@
+
 class Solution {
     public int compress(char[] chars) {
-        int n = chars.length;
+
         int index = 0;
+        int i = 0;
 
-        for (int i = 0; i < n; i++) {
+        while (i < chars.length) {
+
             char ch = chars[i];
-            int c = 1;
+            int count = 0;
 
-            while (i < n - 1 && ch == chars[i + 1]) {
-                c++;
+            while (i < chars.length && chars[i] == ch) {
+                count++;
                 i++;
             }
 
             chars[index++] = ch;
 
-            if (c > 1) {
-                String s = String.valueOf(c);
-                for (char digit : s.toCharArray()) {
-                    chars[index++] = digit;
+            if (count > 1) {
+
+                String s = String.valueOf(count);
+
+                for (int j = 0; j < s.length(); j++) {
+                    chars[index++] = s.charAt(j);
                 }
             }
         }
