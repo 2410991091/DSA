@@ -1,38 +1,39 @@
 class Solution {
     public boolean lemonadeChange(int[] bills) {
-        boolean flag=true;
+        int n=bills.length;
         int count5=0;
         int count10=0;
         int count20=0;
-        int n=bills.length;
         for(int i=0;i<n;i++){
             if(bills[i]==5){
                 count5++;
             }
             else if(bills[i]==10){
-                if(count5>0){
+                if(count5>=1){
                     count5--;
                 }
                 else{
-                    flag=false;
+                    return false;
                 }
                 count10++;
             }
             else{
-                if(count5>0 && count10>0){
+               
+                if(count5>=1 && count10>=1){
                     count5--;
                     count10--;
                 }
-                else if(count5>=3){
+               else  if(count5>=3){
                     count5-=3;
-
                 }
                 else{
-                    flag=false;
+                    return false;
                 }
                 count20++;
             }
+
         }
-        return flag;
+        return true;
+        
     }
 }
