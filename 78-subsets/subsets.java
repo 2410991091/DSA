@@ -1,22 +1,27 @@
 class Solution {
-    public static void rec(int idx,int[] nums,List<Integer> a,List<List<Integer>> ans){
-        int n=nums.length;
-        if(idx==n){
-            ans.add(new ArrayList<>(a));
+    public void rec(int idx,int[] arr, List<Integer> ds,List<List<Integer>> ans){
+        //base case
+        if(idx==arr.length){
+            ans.add(new ArrayList<>(ds));
             return;
         }
-        a.add(nums[idx]);
-        rec(idx+1,nums,a,ans);
-        a.remove(a.size()-1);
-        rec(idx+1,nums,a,ans);
+
+        //logic
+        ds.add(arr[idx]);
+        rec(idx+1,arr,ds,ans);
+        ds.remove(ds.size()-1);
+           rec(idx+1,arr,ds,ans);
+
+
+
+
 
     }
     public List<List<Integer>> subsets(int[] nums) {
-        List<Integer> a=new ArrayList<>();
         List<List<Integer>> ans=new ArrayList<>();
-        rec(0,nums,a,ans);
+        List<Integer> ds=new ArrayList<>();
+        rec(0,nums,ds,ans);
         return ans;
-        
-        
+
     }
 }
