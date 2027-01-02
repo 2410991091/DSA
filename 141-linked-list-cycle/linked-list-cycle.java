@@ -17,7 +17,7 @@ public class Solution {
         while(temp!=null){
 
             if(set.contains(temp)) return true;
-            else set.add(temp);
+            set.add(temp);
             temp=temp.next;
 
 
